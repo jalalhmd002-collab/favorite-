@@ -3,19 +3,20 @@
    روابطي المفضلة - كاش وتصفح دون اتصال
    ========================================================================== */
 
-const CACHE_NAME = 'my-favorites-pwa-v6';
+const CACHE_NAME = 'my-favorites-pwa-v9';
 
 // الملفات الأساسية للتخزين المؤقت المسبق
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './style.css',
-  './cloud.js',
-  './forms.js',
-  './app.js',
+  './css/style.css',
+  './js/cloud.js',
+  './js/forms.js',
+  './js/app.js',
   './manifest.json',
-  './icon-192.png?v=4',
-  './icon-512.png?v=4'
+  './assets/icon-192.png?v=5',
+  './assets/icon-512.png?v=5',
+  'https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js'
 ];
 
 // تثبيت الـ Service Worker وتخزين الملفات مسبقاً

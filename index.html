@@ -6,10 +6,10 @@
   <title>المفضلة - Favorites | لوحة الروابط الشخصية</title>
 
   <!-- إعدادات تطبيق الويب التقدمي (PWA) والأيقونات -->
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=4">
-  <link rel="shortcut icon" type="image/png" href="./icon-192.png?v=4">
-  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=4">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=5">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512.png?v=5">
+  <link rel="shortcut icon" type="image/png" href="./assets/icon-192.png?v=5">
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/icon-192.png?v=5">
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#F59E0B">
   <meta name="mobile-web-app-capable" content="yes">
@@ -19,17 +19,18 @@
 
   <!-- المكتبات والخطوط الخارجية -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- ملف التنسيقات -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./css/style.css">
 
   <!-- ملفات البرمجة والوظائف المقسمة حسب التخصص -->
-  <script src="cloud.js" defer></script>
-  <script src="forms.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="./js/cloud.js" defer></script>
+  <script src="./js/forms.js" defer></script>
+  <script src="./js/app.js" defer></script>
 </head>
 <body class="min-h-screen flex justify-center selection:bg-amber-500 selection:text-white">
 
@@ -42,7 +43,7 @@
         <div class="flex items-center gap-3 relative" id="brandMenuWrapper">
           <button type="button" id="brandMenuBtn" aria-haspopup="true" aria-expanded="false" aria-label="قائمة الخيارات"
             class="ios-pressable w-11 h-11 rounded-2xl surface-sub border flex items-center justify-center shadow-sm shrink-0 cursor-pointer">
-            <img src="./icon-192.png?v=4" alt="المفضلة" class="header-brand-img">
+            <img src="./assets/icon-192.png?v=5" alt="المفضلة" class="header-brand-img">
           </button>
 
           <!-- Brand Quick Dropdown -->
@@ -151,7 +152,7 @@
     <div class="px-4 py-2 w-full">
       <!-- Search Bar -->
       <div class="surface-card main-search-bar-box relative flex items-center w-full border shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-        <input type="text" id="searchInput"
+        <input type="text" id="searchInput" name="site_search_query" autocomplete="off"
           class="search-field w-full bg-transparent border-none p-0 text-sm sm:text-base font-normal text-main placeholder:text-neutral-400 focus:outline-none focus:ring-0 leading-normal"
           placeholder="بحث بالاسم أو الوصف أو الرابط...">
         <svg class="w-5 h-5 text-amber-500 stroke-[2.2] shrink-0 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -162,10 +163,10 @@
 
     <!-- Responsive Compact Grid Cards -->
     <main class="px-4 py-2 flex flex-col gap-3 flex-1">
-      <!-- شبكة البطاقات المربعة الست الرئيسية -->
-      <div id="homeCategoriesGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4 w-full"></div>
+      <!-- شبكة البطاقات الرئيسية (بطاقتان في كل سطر) -->
+      <div id="homeCategoriesGrid" class="grid grid-cols-2 gap-3 sm:gap-4 md:gap-5 w-full"></div>
 
-      <div id="sitesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-4.5 lg:gap-5 w-full"></div>
+      <div id="sitesGrid" class="grid grid-cols-2 gap-2.5 sm:gap-4 lg:gap-5 w-full"></div>
 
       <!-- Storage Status & Footer -->
       <div class="mt-auto pt-4 flex flex-col items-center gap-2">
